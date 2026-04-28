@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HERVE MEDICAL CLINIC</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="header">
+        <div class="clinic-name">🏥 HERVE MEDICAL CLINIC</div>
+        <div id="datetime">10:45 AM | April 27 2026</div>
+        <div>📋 Receptionist Panel</div>
+    </div>
+
+    <div class="container">
+        <div class="sidebar">
+            <!--<h2>📁 CLINIC ROOMS</h2>-->
+            <ul>
+                <li onclick="showRoom('dashboard')">📊 Dashboard</li>
+                <li onclick="showRoom('register')">📝 Register Patient</li>
+                <li onclick="showRoom('queue')">⏳ Queue</li>
+                <li onclick="showRoom('history')">📜 History</li>
+                <li onclick="showRoom('reports')">📈 Reports</li>
+                <li onclick="showRoom('settings')">⚙️ Settings</li>
+                <li onclick="showRoom('about')">ℹ️ About</li>
+            </ul>
+        </div>
+
+        <div class="content">
+
+            <!-- DASHBOARD -->
+            <div id="dashboard" class="room-page">
+                <div class="box">
+                    <h1 class="dashboardTitle">📊 DASHBOARD – Reception & Waiting Area</h1>
+                    <div class="cards">
+                        <div class="card green" onclick="showPatientList('total')" style="cursor: pointer;">
+                            <h2 id="totalCount">23</h2>
+                            <p class="totalPatientsText">Total patients today</p>
+                        </div>
+                        <div class="card blue" onclick="showPatientList('checkedin')" style="cursor: pointer;">
+                            <h2 id="checkedinCount">8</h2>
+                            <p class="checkedInText">Checked in</p>
+                        </div>
+                        <div class="card orange" onclick="showPatientList('waiting')" style="cursor: pointer;">
+                            <h2 id="waitingCount">15</h2>
+                            <p class="waitingText">Waiting</p>
+                        </div>
+                        <div class="card red" onclick="showPatientList('urgent')" style="cursor: pointer;">
+                            <h2 id="urgentCount">2</h2>
+                            <p class="urgentText">Urgent</p>
+                        </div>
+                    </div>
+                    <p class="receptionInfo">🏥 <strong>Reception:</strong> Computer, printer, phone, hand sanitizer,
+                        masks, gloves.</p>
+                    <p class="waitingInfo">🪑 <strong>Waiting Area:</strong> 20 chairs, TV, water dispenser, fan.</p>
+                </div>
+            </div>
+
+            <!-- REGISTER -->
+            <div id="register" class="room-page hidden">
+                <div class="box">
+                    <h1 class="registerTitle">📝 REGISTER PATIENT – Reception Desk</h1>
+                    <input type="text" id="fullName" class="fullNameInput" placeholder="Full Name"><br>
+                    <input type="number" id="age" class="ageInput" placeholder="Age"><br>
+                    <select id="gender">
+                        <option value="Male">Male</option>
+                        <option value="Female">Female</option>
+                    </select><br>
+                    <select id="visitType">
+                        <option value="New Patient">New Patient</option>
+                        <option value="Follow-up">Follow-up</option>
+                    </select><br>
+                    <textarea id="notes" class="notesInput" placeholder="Symptoms / Notes"></textarea><br>
+                    <button class="btn-green checkinBtn" onclick="registerPatient()">✅ Check-in</button>
+                    <button class="btn-gray cancelBtn" onclick="clearRegisterForm()">Cancel</button>
+                    <p id="registerMessage" style="margin-top:10px; color:green;"></p>
+                </div>
+            </div>
+
+            <!-- QUEUE -->
+            <div id="queue" class="room-page hidden">
+                <div class="box">
+                    <h1 class="queueTitle">⏳ TODAY'S QUEUE – Waiting Area</h1>
+                    <table id="queueTable" class="queueTable">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th class="nameCol">Name</th>
+                                <th>Age</th>
+                                <th class="statusCol">Status</th>
+                                <th>Time</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                    <button class="btn-green nextPatientBtn" onclick="nextPatient()">➡️ Next Patient (to
+                        Consultation)</button>
+                </div>
+            </div>
+
+            <!-- HISTORY -->
+            <div id="history" class="room-page hidden">
+                <div class="box">
+                    <h1 class="historyTitle">📜 PATIENT HISTORY – Consultation Room</h1>
+                    <table id="historyTable">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Patient</th>
+                                <th>Diagnosis</th>
+                                <th>Doctor</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                    <p class="consultationEquip">🩺 <strong>Consultation room equipment:</strong> Bed, stethoscope, BP
+                        monitor, thermometer, computer.</p>
+                </div>
+            </div>
+
+            <!-- REPORTS -->
+            <div id="reports" class="room-page hidden">
+                <div class="box">
+                    <h1 class="reportsTitle">📈 REPORTS – Lab & Pharmacy</h1>
+                    <p class="labInfo">🔬 <strong>Laboratory:</strong> Malaria RDT, Blood sugar, Urinalysis, HIV rapid
+                        test, Microscope, Centrifuge.</p>
+                    <p class="pharmacyInfo">💊 <strong>Pharmacy:</strong> Paracetamol, Amoxicillin, Artemisinin, ORS,
+                        Vitamins, Bandages.</p>
+                    <button class="btn-green generateReportBtn" onclick="generateReport()">📄 Generate Today's
+                        Report</button>
+                    <p id="reportResult" style="margin-top:10px;"></p>
+                </div>
+            </div>
+
+            <!-- SETTINGS -->
+            <div id="settings" class="room-page hidden">
+                <div class="box">
+                    <h1 class="settingsTitle">⚙️ SETTINGS – Staff Room & Pharmacy</h1>
+                    <p class="staffInfo">🧑‍⚕️ <strong>Staff Room:</strong> 2 doctors, 3 nurses, 1 lab tech, 1
+                        pharmacist, 1 receptionist, 1 cleaner.</p>
+                    <p class="shiftInfo">⏰ <strong>Shift:</strong> Morning 8am-2pm | Afternoon 2pm-8pm</p>
+                    <p class="stockAlert">💊 <strong>Pharmacy stock alert:</strong> Paracetamol low (reorder level: 50)
+                    </p>
+                    <hr>
+                    <h3 class="appearanceTitle">🎨 Appearance / Imiterere</h3>
+                    <button class="btn-green darkModeBtn" onclick="toggleDarkMode()">🌙 Toggle Dark Mode</button>
+                    <br><br>
+                    <button class="btn-green languageBtn" onclick="toggleLanguage()">🌍 Switch to Kinyarwanda</button>
+                    <br><br>
+                    <hr>
+                    <label class="clinicNameLabel">Change clinic name: <input type="text" id="clinicNameInput"
+                            value="HERVE MEDICAL CLINIC"></label>
+                    <button class="btn-green updateNameBtn" onclick="updateClinicName()">Update</button>
+                </div>
+            </div>
+
+            <!-- ABOUT -->
+            <div id="about" class="room-page hidden">
+                <div class="box">
+                    <h1 class="aboutTitle">ℹ️ HERVE MEDICAL CLINIC</h1>
+                    <p class="aboutLocation">📍 Location: Kigali, Rwanda</p>
+                    <p class="aboutRooms">🏥 Rooms built: Reception, Waiting Area, Consultation Room, Laboratory,
+                        Pharmacy, Treatment Room, Vaccination Room, Staff Room.</p>
+                    <p class="aboutDate">📅 Project started: 2026</p>
+                    <p class="aboutDesc">💡 System designed for room-based clinic management.</p>
+                    <p>Tel:0796307553/0734410487WhatsApp</p>
+                    <p>Email:hervemedicalclinic@gmail.com</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Modal Popup -->
+    <div id="patientModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal()">&times;</span>
+            <h3 id="modalTitle">📋 Patient List</h3>
+            <ul id="modalPatientList" class="patient-list">
+                <li>No data</li>
+            </ul>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
